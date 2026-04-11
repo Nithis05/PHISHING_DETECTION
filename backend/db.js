@@ -22,7 +22,7 @@ const initialEmails = [
     isPhishing: 1,
     content: "Dear Customer,\n\nYour Apple ID was recently used to sign in to a new web browser. For your security, we have temporarily locked your account.\n\nTo unlock your account and verify your identity, please click the link below:\n\nThank you,\nApple Support",
     linkText: "Verify Your Apple ID Now",
-    linkUrl: "http://secure-update-apple-id.login-auth.com/",
+    linkUrl: "http://support.m365-microsoft.com/i/a3c830db69c7a4471885d1d2f44c22798",
     folder: "Inbox"
   },
   {
@@ -48,7 +48,7 @@ const initialEmails = [
     isPhishing: 1,
     content: "Hello,\n\nWe have noticed some unusual activity on your PayPal account. We are concerned about potential unauthorized access.\n\nPlease log in to your account securely via the link below to review your recent transactions and update your security settings.\n\nSincerely,\nPayPal Security Team",
     linkText: "Log in to review activity",
-    linkUrl: "http://www.paypal-secure-update.net/login",
+    linkUrl: "http://register-facebook.blogspot.com/",
     folder: "Inbox"
   },
   {
@@ -74,7 +74,7 @@ const initialEmails = [
     isPhishing: 1,
     content: "Team,\n\nWe have recently updated the Employee Handbook. All employees are required to review the new policies immediately.\n\nPlease log in to the employee portal using the link below to acknowledge that you have read the updated handbook.\n\nFailure to complete this within 24 hours may result in suspension of system access.\n\nBest regards,\nHR Department",
     linkText: "Acknowledge Employee Handbook",
-    linkUrl: "http://portal-login.company-hr-verify.com/",
+    linkUrl: "http://support.m365-microsoft.com/Admin/Home/Index",
     folder: "Inbox"
   },
   {
@@ -97,10 +97,10 @@ const initialEmails = [
     preview: "Your most recent payment was declined. Please update...",
     date: "Apr 05",
     isUnread: 0,
-    isPhishing: 1,
+    isPhishing: 0,
     content: "Hi,\n\nWe are having trouble authorizing the payment for your next billing cycle. To avoid losing access to your favorite shows and movies, please update your payment method.\n\nClick the link below to securely update your billing information.\n\nThe Netflix Team",
     linkText: "Update Payment Method",
-    linkUrl: "http://netflix.account-update-billing.com/",
+    linkUrl: "https://www.netflix.com/youraccount",
     folder: "Inbox"
   },
   {
@@ -139,7 +139,7 @@ const initialEmails = [
     isPhishing: 1,
     content: "Hello,\n\nA colleague has shared a secure document with you via Microsoft OneDrive: 'Q3 Financial Report.xlsx'.\n\nTo view this document, you must authenticate through our secure portal. Click the link below to access the file.",
     linkText: "View Secure Document",
-    linkUrl: "http://onedrive.sharepoint-secure-auth.com/login",
+    linkUrl: "https://phishunt.io/feed.txt",
     folder: "Inbox"
   }
 ];
