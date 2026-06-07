@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import '../compose.css';
 import { 
   Inbox as InboxIcon, 
@@ -24,6 +25,9 @@ export default function Inbox() {
   const [composeSubject, setComposeSubject] = useState('');
   const [composeBody, setComposeBody] = useState('');
 
+  const [currentUser, setCurrentUser] = useState(null);
+  const navigate = useNavigate();
+
   const fetchEmails = async () => {
     try {
       const res = await fetch('http://localhost:3001/api/emails');
@@ -37,8 +41,23 @@ export default function Inbox() {
   };
 
   useEffect(() => {
-    fetchEmails();
-  }, []);
+    const userStr = localStorage.getItem('user');
+    if (!userStr) {
+      navigate('/login');
+    } else {
+      try {
+        setCurrentUser(JSON.parse(userStr));
+      } catch (e) {
+        navigate('/login');
+      }
+      fetchEmails();
+    }
+  }, [navigate]);
+
+  const handleLogout = () => {
+    localStorage.removeItem('user');
+    navigate('/login');
+  };
 
   const getFolderCounts = () => {
     const counts = { Inbox: 0, Sent: 0, Archive: 0, Spam: 0, Trash: 0 };
@@ -148,8 +167,42 @@ export default function Inbox() {
               onChange={(e) => setSearchQuery(e.target.value)}
             />
           </div>
-          <div className="header-actions">
-            <div className="avatar">U</div>
+          <div className="header-actions" style={{ display: 'flex', alignItems: 'center' }}>
+            {currentUser && (
+              <span className="user-display" style={{ marginRight: '16px', fontSize: '14px', color: 'var(--text-secondary)', fontWeight: '500' }}>
+                {currentUser.email}
+              </span>
+            )}
+            <button 
+              className="logout-btn" 
+              onClick={handleLogout}
+              style={{
+                background: 'rgba(239, 68, 68, 0.15)',
+                color: '#ef4444',
+                border: '1px solid rgba(239, 68, 68, 0.3)',
+                borderRadius: '8px',
+                padding: '8px 16px',
+                fontSize: '14px',
+                fontWeight: '600',
+                cursor: 'pointer',
+                transition: 'all 0.2s',
+                marginRight: '16px',
+                fontFamily: 'inherit'
+              }}
+              onMouseEnter={(e) => {
+                e.target.style.background = '#ef4444';
+                e.target.style.color = 'white';
+              }}
+              onMouseLeave={(e) => {
+                e.target.style.background = 'rgba(239, 68, 68, 0.15)';
+                e.target.style.color = '#ef4444';
+              }}
+            >
+              Logout
+            </button>
+            <div className="avatar">
+              {currentUser ? currentUser.email.charAt(0).toUpperCase() : 'U'}
+            </div>
           </div>
         </header>
 

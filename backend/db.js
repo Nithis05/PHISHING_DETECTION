@@ -13,139 +13,143 @@ const db = new sqlite3.Database(dbPath, (err) => {
 
 const initialEmails = [
   {
-    sender: "Apple Support",
-    email: "no-reply@apple.support.com",
-    subject: "Action Required: Your Apple ID has been locked",
-    preview: "Your Apple ID was recently used to sign in to a new browser...",
+    sender: "Microsoft Support",
+    email: "no-reply@microsoft-security-alert.com",
+    subject: "URGENT: Verify your Office 365 Account immediately",
+    preview: "We detected an unauthorized login attempt to your Office 365...",
     date: "10:42 AM",
     isUnread: 1,
     isPhishing: 1,
-    content: "Dear Customer,\n\nYour Apple ID was recently used to sign in to a new web browser. For your security, we have temporarily locked your account.\n\nTo unlock your account and verify your identity, please click the link below:\n\nThank you,\nApple Support",
-    linkText: "Verify Your Apple ID Now",
-    linkUrl: "http://support.m365-microsoft.com/i/a3c830db69c7a4471885d1d2f44c22798",
+    content: "Dear User,\n\nWe detected a suspicious login attempt to your Office 365 account from an unrecognized IP address. To prevent unauthorized access and secure your emails, please verify your identity immediately.\n\nFailure to verify your account within 24 hours will result in temporary suspension.\n\nClick the link below to verify:",
+    linkText: "Verify Office 365 Account",
+    linkUrl: "http://support.m365-microsoft.com/page/cab136d8e0b44fd69ca7282432a94833/a3c830db69c7a4471885d1d2f44c22798",
     folder: "Inbox"
   },
   {
-    sender: "GitHub",
-    email: "noreply@github.com",
-    subject: "[GitHub] Password reset request",
-    preview: "We heard that you lost your GitHub password. Sorry about that!",
+    sender: "Google Drive",
+    email: "noreply-shares-drive@google-docs-sharing.com",
+    subject: "Colleague shared 'Salary_Bonuses_2026.pdf' with you",
+    preview: "A user has shared a document with you on Google Drive...",
     date: "09:15 AM",
     isUnread: 1,
-    isPhishing: 0,
-    content: "We heard that you lost your GitHub password. Sorry about that!\n\nBut don't worry! You can use the following button to reset your password:\n\nIf you don't use this link within 3 hours, it will expire.",
-    linkText: "Reset your password",
-    linkUrl: "https://github.com/password_reset/123456",
+    isPhishing: 1,
+    content: "Hi there,\n\nSomeone has shared a secure document with you on Google Drive: 'Salary_Bonuses_2026.pdf'.\n\nTo view this document, you must authenticate through Google's secure portal by clicking the link below.",
+    linkText: "Open Document in Drive",
+    linkUrl: "https://share.google",
     folder: "Inbox"
   },
   {
-    sender: "PayPal Security",
-    email: "service@intl.paypal.com",
-    subject: "Alert: Unusual Activity Detected on Your Account",
-    preview: "We have noticed some unusual activity on your PayPal account...",
+    sender: "Instagram Security",
+    email: "security@instagram-alert.com",
+    subject: "Alert: Unusual Login Attempt Detected",
+    preview: "We detected a login attempt from a device you don't usually use...",
     date: "Yesterday",
-    isUnread: 0,
+    isUnread: 1,
     isPhishing: 1,
-    content: "Hello,\n\nWe have noticed some unusual activity on your PayPal account. We are concerned about potential unauthorized access.\n\nPlease log in to your account securely via the link below to review your recent transactions and update your security settings.\n\nSincerely,\nPayPal Security Team",
-    linkText: "Log in to review activity",
-    linkUrl: "http://register-facebook.blogspot.com/",
+    content: "Hi,\n\nWe noticed a login attempt to your Instagram account from Chrome on Linux (IP: 198.51.100.42). If this was not you, please secure your account immediately by logging in and confirming your password.",
+    linkText: "Secure Your Account Now",
+    linkUrl: "https://instagram-fe.vercel.app",
+    folder: "Inbox"
+  },
+  {
+    sender: "PayPal Support",
+    email: "service@paypal-security-alert.com",
+    subject: "Alert: Your PayPal Account Has Been Suspended",
+    preview: "We detected unusual activity on your PayPal card...",
+    date: "Yesterday",
+    isUnread: 1,
+    isPhishing: 1,
+    content: "Dear Customer,\n\nWe detected unusual transactions on your account. For your safety, your account has been temporarily restricted. To restore full access, verify your billing details using the link below.",
+    linkText: "Verify PayPal Account",
+    linkUrl: "https://phishunt.io/feed.txt",
     folder: "Inbox"
   },
   {
     sender: "Spotify",
     email: "no-reply@spotify.com",
-    subject: "Your receipt from Spotify",
+    subject: "Your receipt from Spotify Premium",
     preview: "Thanks for subscribing to Spotify Premium. Your receipt...",
-    date: "Yesterday",
+    date: "08:30 AM",
     isUnread: 0,
     isPhishing: 0,
-    content: "Hi there,\n\nThanks for subscribing to Spotify Premium! Your receipt is ready.\n\nOrder Total: $9.99\n\nYou can view your receipt details by visiting your account page.\n\nEnjoy the music!",
-    linkText: "View Receipt",
-    linkUrl: "https://www.spotify.com/us/account/receipt/",
-    folder: "Inbox"
-  },
-  {
-    sender: "HR Department",
-    email: "hr-updates@company-internal.com",
-    subject: "URGENT: Updated Employee Handbook Acknowledgment",
-    preview: "Please review and acknowledge the updated employee handbook...",
-    date: "Apr 08",
-    isUnread: 0,
-    isPhishing: 1,
-    content: "Team,\n\nWe have recently updated the Employee Handbook. All employees are required to review the new policies immediately.\n\nPlease log in to the employee portal using the link below to acknowledge that you have read the updated handbook.\n\nFailure to complete this within 24 hours may result in suspension of system access.\n\nBest regards,\nHR Department",
-    linkText: "Acknowledge Employee Handbook",
-    linkUrl: "http://support.m365-microsoft.com/Admin/Home/Index",
-    folder: "Inbox"
-  },
-  {
-    sender: "Google Calendar",
-    email: "calendar-notification@google.com",
-    subject: "Invitation: Weekly Sync @ Tue Apr 15 10am",
-    preview: "You have been invited to the Weekly Sync event...",
-    date: "Apr 07",
-    isUnread: 0,
-    isPhishing: 0,
-    content: "You have been invited to the Weekly Sync event.\n\nDate: Tue Apr 15, 2026\nTime: 10:00 AM - 11:00 AM\n\nPlease confirm your attendance by clicking the link below.",
-    linkText: "View Event & RSVP",
-    linkUrl: "https://calendar.google.com/calendar/event?eid=12345",
+    content: "Hi there,\n\nThanks for subscribing to Spotify Premium! Your receipt is ready.\n\nOrder Total: $10.99\n\nYou can view your receipt details and manage your subscription on Spotify's official site.",
+    linkText: "Manage Your Subscription",
+    linkUrl: "https://www.spotify.com",
     folder: "Inbox"
   },
   {
     sender: "Netflix",
     email: "info@mailer.netflix.com",
-    subject: "Update your payment information to avoid service suspension",
-    preview: "Your most recent payment was declined. Please update...",
-    date: "Apr 05",
+    subject: "New Arrival: What to watch this weekend!",
+    preview: "We added some new movies and TV shows you might love...",
+    date: "Apr 07",
     isUnread: 0,
     isPhishing: 0,
-    content: "Hi,\n\nWe are having trouble authorizing the payment for your next billing cycle. To avoid losing access to your favorite shows and movies, please update your payment method.\n\nClick the link below to securely update your billing information.\n\nThe Netflix Team",
-    linkText: "Update Payment Method",
-    linkUrl: "https://www.netflix.com/youraccount",
-    folder: "Inbox"
-  },
-  {
-    sender: "LinkedIn",
-    email: "messages-noreply@linkedin.com",
-    subject: "You have 3 new messages from recruiters",
-    preview: "Recruiters are looking at your profile. View your messages...",
-    date: "Apr 04",
-    isUnread: 0,
-    isPhishing: 0,
-    content: "Hi there,\n\nYou have 3 new messages from recruiters in your area. They are actively hiring for positions that match your skills.\n\nView and respond to your messages by logging into LinkedIn.",
-    linkText: "View Messages",
-    linkUrl: "https://www.linkedin.com/messaging/",
+    content: "Hi,\n\nLooking for something to watch? We've added new movies and series tailored for you. Start watching today on Netflix!",
+    linkText: "Explore Netflix Titles",
+    linkUrl: "https://www.netflix.com",
     folder: "Inbox"
   },
   {
     sender: "Amazon.com",
     email: "auto-confirm@amazon.com",
-    subject: "Your Amazon.com order of 'Apple AirPods Pro...'",
-    preview: "Thank you for shopping with us. Your order has been placed...",
-    date: "Apr 02",
+    subject: "Your Order has been shipped!",
+    preview: "Good news! Your order of 'USB-C Cable' has been shipped...",
+    date: "Apr 05",
     isUnread: 0,
     isPhishing: 0,
-    content: "Hello,\n\nThank you for shopping with us. We'll send a confirmation once your item has shipped.\n\nOrder Details:\n1x Apple AirPods Pro (2nd Generation)\nTotal: $249.00\n\nYou can review your order details and track the status via the link below.",
-    linkText: "View Order Details",
-    linkUrl: "https://www.amazon.com/gp/css/order-history",
+    content: "Hello,\n\nYour package is on its way. You can track your shipment and view estimated delivery details on Amazon.",
+    linkText: "Track Your Package",
+    linkUrl: "https://www.amazon.com",
     folder: "Inbox"
   },
   {
     sender: "Microsoft OneDrive",
-    email: "no-reply@onedrive-secure.com",
-    subject: "Someone shared 'Q3 Financial Report.xlsx' with you",
-    preview: "You have received a new secure document via OneDrive...",
+    email: "no-reply@onedrive-secure-account.com",
+    subject: "Your OneDrive storage status report",
+    preview: "You are currently using 45% of your free storage space...",
+    date: "Apr 04",
+    isUnread: 0,
+    isPhishing: 0,
+    content: "Hello,\n\nThis is your monthly storage report. You have 5 GB of free OneDrive cloud storage, and you are using 2.25 GB. Visit OneDrive online to clean up space or upgrade.",
+    linkText: "Manage Storage on OneDrive",
+    linkUrl: "https://onedrive.live.com",
+    folder: "Inbox"
+  },
+  {
+    sender: "GitHub",
+    email: "noreply@github.com",
+    subject: "[GitHub] Password Reset Request",
+    preview: "We received a request to reset your GitHub password...",
+    date: "Apr 02",
+    isUnread: 0,
+    isPhishing: 0,
+    content: "Hi there,\n\nWe received a request to reset your password for your GitHub account. If you did not make this request, you can ignore this email.",
+    linkText: "Reset Password on GitHub",
+    linkUrl: "https://github.com",
+    folder: "Inbox"
+  },
+  {
+    sender: "LinkedIn",
+    email: "messages-noreply@linkedin.com",
+    subject: "You have 3 new messages from connections",
+    preview: "Don't miss out on what your professional network is saying...",
     date: "Mar 30",
     isUnread: 0,
-    isPhishing: 1,
-    content: "Hello,\n\nA colleague has shared a secure document with you via Microsoft OneDrive: 'Q3 Financial Report.xlsx'.\n\nTo view this document, you must authenticate through our secure portal. Click the link below to access the file.",
-    linkText: "View Secure Document",
-    linkUrl: "https://phishunt.io/feed.txt",
+    isPhishing: 0,
+    content: "Hi,\n\nYou have 3 unread messages waiting for you in your LinkedIn Inbox. Click below to sign in and read them.",
+    linkText: "Go to LinkedIn Messaging",
+    linkUrl: "https://www.linkedin.com",
     folder: "Inbox"
   }
 ];
 
+
 function initDb() {
   db.serialize(() => {
+    // Drop existing table to ensure fresh seeding with the exact requested emails
+    db.run("DROP TABLE IF EXISTS emails");
+
     // Create Emails table
     db.run(`
       CREATE TABLE IF NOT EXISTS emails (
@@ -164,36 +168,45 @@ function initDb() {
       )
     `);
 
-    // Check if table is empty, if so, seed it
-    db.get("SELECT COUNT(*) as count FROM emails", (err, row) => {
-      if (err) {
-        console.error(err.message);
-      } else if (row.count === 0) {
-        console.log("Seeding database...");
-        const stmt = db.prepare(`
-          INSERT INTO emails (sender, email, subject, preview, date, isUnread, isPhishing, content, linkText, linkUrl, folder)
-          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-        `);
+    // Create Users table
+    db.run(`
+      CREATE TABLE IF NOT EXISTS users (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        email TEXT UNIQUE,
+        password TEXT
+      )
+    `);
 
-        initialEmails.forEach(mail => {
-          stmt.run(
-            mail.sender,
-            mail.email,
-            mail.subject,
-            mail.preview,
-            mail.date,
-            mail.isUnread,
-            mail.isPhishing,
-            mail.content,
-            mail.linkText,
-            mail.linkUrl,
-            mail.folder
-          );
-        });
-        stmt.finalize();
-        console.log("Database seeded successfully.");
-      }
+    console.log("Seeding database...");
+    const stmt = db.prepare(`
+      INSERT INTO emails (sender, email, subject, preview, date, isUnread, isPhishing, content, linkText, linkUrl, folder)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    `);
+
+    initialEmails.forEach(mail => {
+      stmt.run(
+        mail.sender,
+        mail.email,
+        mail.subject,
+        mail.preview,
+        mail.date,
+        mail.isUnread,
+        mail.isPhishing,
+        mail.content,
+        mail.linkText,
+        mail.linkUrl,
+        mail.folder
+      );
     });
+    stmt.finalize();
+
+    // Seed default user if not exists
+    db.run(`
+      INSERT OR IGNORE INTO users (email, password)
+      VALUES ('user@securemail.com', 'password123')
+    `);
+
+    console.log("Database seeded successfully.");
   });
 }
 

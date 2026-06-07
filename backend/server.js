@@ -110,6 +110,58 @@ app.post('/api/emails', (req, res) => {
   stmt.finalize();
 });
 
+// Signup endpoint
+app.post('/api/signup', (req, res) => {
+  const { email, password } = req.body;
+  if (!email || !password) {
+    return res.status(400).json({ error: "Email and password are required." });
+  }
+
+  // Check if user already exists
+  db.get("SELECT * FROM users WHERE email = ?", [email], (err, row) => {
+    if (err) {
+      return res.status(500).json({ error: err.message });
+    }
+    if (row) {
+      return res.status(400).json({ error: "User already exists with this email." });
+    }
+
+    // Insert new user
+    db.run(
+      "INSERT INTO users (email, password) VALUES (?, ?)",
+      [email, password],
+      function(err) {
+        if (err) {
+          return res.status(500).json({ error: err.message });
+        }
+        res.json({ message: "Registration successful. Please log in." });
+      }
+    );
+  });
+});
+
+// Login endpoint
+app.post('/api/login', (req, res) => {
+  const { email, password } = req.body;
+  if (!email || !password) {
+    return res.status(400).json({ error: "Email and password are required." });
+  }
+
+  db.get(
+    "SELECT * FROM users WHERE email = ? AND password = ?",
+    [email, password],
+    (err, row) => {
+      if (err) {
+        return res.status(500).json({ error: err.message });
+      }
+      if (!row) {
+        return res.status(401).json({ error: "Invalid email or password." });
+      }
+      res.json({ message: "Login successful.", user: { id: row.id, email: row.email } });
+    }
+  );
+});
+
 app.listen(PORT, () => {
   console.log(`Backend server running on http://localhost:${PORT}`);
 });
